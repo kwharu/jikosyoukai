@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>河合晴の自己紹介</title>
+        <style>
+            body{
+                background-color:#f8f9fa;
+            }
+            nav{
+                text-align: center;
+                background-color: #444;
+                padding: 15px 0;
+            }
+            nav a {
+                color: white;
+                text-decoration: none;
+                font-weight: bold;
+                margin: 0 10px;
+            }
+            h1{
+                color: red;
+                text-align: center;
+                text-shadow: 3px 3px 1px gray;
+            }
+            section{
+                text-align: center;
+                width: 70%;
+                margin: 40px auto;
+                background: white;
+                box-shadow: 0 4px 12px 5px rgba(0,0,0,0.1);
+                border-radius: 12px;
+                padding: 40px;
+                
+            }
+            table{
+                margin:auto;
+            }
+            li{
+                width: 30%;
+                margin: 10px;
+                background: white;
+                box-shadow: 0 4px 12px 5px rgba(0,0,0,0.1);
+                border-radius: 12px;
+                padding: 40px;
+                display: inline-block;
+                height: 120px;
+                vertical-align: top;
+            }
+            li:hover{
+                transform: translateY(-5px);
+                box-shadow: 0 15px 25px rgba(0,0,0,0.4);
+            }
+            .ul-class{
+                list-style:none;
+                padding:0;
+            }
+            .food-img{
+                width: 30%;
+            }
+            form{
+                text-align: left;
+                width: 80%;
+                margin: auto;
+            }
+            form label,
+            form input,
+            form textarea{
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        </style>
+        <script>
+            function clickFood(element){
+                var foodName =element.querySelector('strong').innerText;
+                alert(foodName + 'いいですね！');
+            }
+            function clickTable(table){
+                const rows = table.querySelectorAll("tr");
+                let highCalorieFoods = [];
+
+                for (let i = 1; i < rows.length; i++) {
+                    const cells = rows[i].querySelectorAll("td");
+                    const food = cells[0].innerText;
+                    const kcalStr = cells[1].innerText.replace("kcal","");
+                    const kcal = parseInt(kcalStr);
+
+                    if (kcal >= 500){
+                        highCalorieFoods.push(food);
+                    }
+                }
+
+                if(highCalorieFoods.length >0){
+                    alert("500kcal以上の料理は: " + highCalorieFoods.join("、"));
+                } else {
+                    alert("500kcal以上の料理はありません！")
+                }
+            }
+            function handleSubmit(event) {
+                event.preventDefault();
+                const form = event.target;
+
+
+                const data = {
+                    name: form.name.value,
+                    email: form.email.value,
+                    message: form.message.value
+                };
+
+                let params = new URLSearchParams(data);
+
+                fetch("https://script.google.com/macros/s/AKfycbxIGeSy1yPJh7zVGB7zt5aSOmXMKpaeW6bJ5-8GmVbgv5cnZv7ej_aU8MndMuLZuPVa/exec",{
+                    method: "POST",
+                    mode: "no-cors",
+                    headers:{"Content-type": "application/x-www-form-urlencoded"},
+                    body: params
+                }).then(() => {
+                    alert("送信しました！");
+                    form.reset();
+                });
+            }
+        </script>
+    </head>
+    <body>
+        <h1>自己紹介</h1>
+        <nav>
+            <a href="#food">好きな食べ物</a>
+            <a href="#hobby">趣味</a>
+            <a href="#form">お問い合わせ</a>
+        </nav>
+        <hr>
+        <section id="food">
+            <h2>好きな食べ物</h2>
+            <ul class="ul-class">
+                <li onclick="clickFood(this)"><p><strong>たまご</strong><br><img class="food-img" src="kunsei_egg.png"><br>卵を使ってたらなんでも好き</p></li>
+                <li onclick="clickFood(this)"><p><strong>チョコレート</strong><br><img class="food-img" src="valentinesday_itachoco2.png"><br>バレンタインは自分用買いまくります</p></li>
+                <li onclick="clickFood(this)"><p><strong>パン</strong><br><img class="food-img" src="pan_bour_bu-ru.png"><br>パン屋さんでアルバイトしてた</p></li>
+                <li onclick="clickFood(this)"><p><strong>パスタ</strong><br><img class="food-img" src="food_spaghetti_carbonara.png"><br>ニョッキが一番好き</p></li>
+            </ul>
+            <table border="1" onclick="clickTable(this)">
+                <tr>
+                    <th>料理名</th>
+                    <th>カロリー</th>
+                </tr>
+                <tr>
+                    <td>たまご</td>
+                    <td>90kcal</td>
+                </tr>
+                <tr>
+                    <td>チョコレート</td>
+                    <td>500kcal</td>
+                </tr>
+                <tr>
+                    <td>パン</td>
+                    <td>160kcal</td>
+                </tr>
+                <tr>
+                    <td>パスタ</td>
+                    <td>600kcal</td>
+                </tr>
+            </table>
+            <hr>
+        </section>
+        <section id="hobby">
+            <h2>趣味</h2>
+            <p><strong>仕事</strong><br>話す仕事は楽しみでやってます<a href="https://www.instagram.com/g_f_com/">Instagramアカウント</a></p>
+            <img src="tablet_setsumei_business_woman.png" alt="営業マン画像">
+            <hr>
+        </section>
+        <section id="form">
+            <h2>お問い合わせフォーム</h2>
+            <form onsubmit="handleSubmit(event)">
+                <label>お名前</label>
+                <input type="text" name="name" required><br><br>
+
+                <label>メールアドレス</label>
+                <input type="email" name="email" required><br><br>
+
+                <label>お問い合わせ内容</label><br>
+                <textarea name="message" rows="5" cols="40" required></textarea><br><br>
+
+                <input type="submit" value="送信">
+            </form>
+        </section>
+    </body>
+</html>
